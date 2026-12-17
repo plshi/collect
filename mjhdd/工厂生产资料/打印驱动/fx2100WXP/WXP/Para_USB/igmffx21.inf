@@ -1,0 +1,188 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igmffx21.inf
+;  Function   :   Multifunction
+;  I/F        :   LPT / USB
+;  OS         ;   Windows XP
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+Signature  = "$Windows NT$"
+Class      = MultiFunction
+ClassGUID  = {4d36e971-e325-11ce-bfc1-08002be10318}
+Provider   = %Manufact%
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile = igmffx21.cat
+
+[Manufacturer]
+%Manufact%=MFC,NTx86.5.1,NTx86.5.2
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[MFC]
+
+[MFC.NTx86.5.1]
+"Imagistics fx2100"	= FX2100.LPT, LPTENUM\Imagisticsfx2100ED97
+"Imagistics fx2100 USB"	= FX2100.USB, USB\Vid_04f9&Pid_017C&MI_02
+
+[MFC.NTx86.5.2]
+
+;-------------------------------------------------------------------------------
+; LPT
+;-------------------------------------------------------------------------------
+[FX2100.LPT]
+Include = brmfcmf.inf
+DelReg = BrRsmgReg.DelReg
+AddReg = BrmfrsmgLPTPort.Addreg,BrmfrsmgGeneral.Addreg
+CopyINF = igmdfx21.inf, igprfx21.inf, igwifx21.inf, igpofx21.inf
+CopyFiles = BrMfcDrv.CopyFiles, MfcRM.local.CopyFiles
+
+[FX2100.LPT.Services]
+Include = mf.inf
+Include = brmfcmf.inf
+AddService = mf, 2, mf_Service_Inst
+AddService = brfilt,  , BrFilt.AddService
+
+[FX2100.LPT.HW]
+Include = brmfcmf.inf
+AddReg=FX2100.LPT.RegHW,LowerFilterAddReg.HW
+
+[FX2100.LPT.RegHW]	
+HKR,Child0000,HardwareID,,MF\FX2100.LPT#0
+HKR,Child0001,HardwareID,,MF\FX2100.LPT#1
+HKR,Child0002,HardwareID,,MF\FX2100.LPT#2
+HKR,Child0003,HardwareID,,MF\FX2100.LPT#3
+
+[FX2100.LPT.CoInstallers]
+Include = brmfcmf.inf
+AddReg=BrCoInstaller_AddReg
+CopyFiles=BrCoInstaller.CopyFiles
+
+
+;-------------------------------------------------------------------------------
+; USB 
+;-------------------------------------------------------------------------------
+[FX2100.USB.NT]
+Include=brmfcmf.inf
+AddReg=FX2100.USB.NT.AddReg,BrmfrsmgGeneral.Addreg
+CopyINF = igmdfx21.inf, igprfx21.inf, igwifx21.inf, igpofx21.inf, igumfx21.inf
+CopyFiles=BrSerWdm.local.CopyFiles,BrUsbMdm.CopyFiles
+
+[FX2100.USB.NT.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,BrUsbMdm.sys
+
+[FX2100.USB.NT.HW]
+Include=brmfcmf.inf
+AddReg=FX2100.USB.NT.AddReg.HW, LowerFilterAddReg.HW
+
+[FX2100.USB.NT.Services]
+Include = mf.inf
+Include = brmfcmf.inf
+AddService = mf, 2, mf_Service_Inst
+AddService = brfilt,  , BrFilt.AddService
+
+[FX2100.USB.NT.AddReg.HW]
+HKR,Child0000,HardwareID,,MF\Vid_04f9&Pid_017C&MI_02#0
+HKR,Child0001,HardwareID,,MF\Vid_04f9&Pid_017C&MI_02#1
+HKR,Child0002,HardwareID,,MF\Vid_04f9&Pid_017C&MI_02_USB
+
+[FX2100.USB.NT.CoInstallers]
+Include=brmfcmf.inf
+AddReg=BrCoInstaller_AddReg
+CopyFiles=BrCoInstaller.CopyFiles
+
+
+;----------------------------------------------------------------
+; Del reg
+;
+[BrRsmgReg.DelReg]
+HKLM,"SOFTWARE\Brother\BrMfBidi", ExcName
+HKLM,"SOFTWARE\Brother\BrMfBidi", ExcLevel
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\LogParam", RmLogDirectory
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev0
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev1
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev2
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev3
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev4
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", NotifyPacketModeIn
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", NotifyPacketModeOut
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", BrParPortCloseDataFew
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", BrParPortCloseNoClient
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", TrayIconDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ErrDialogDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", SmartUiSupport
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ComDeviceXChDataSettingForget
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerial
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OverMainDisable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OverMainDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OrgMainDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", SuspendAutoClose
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ResumeSuspendAutoOpen
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", CoInstallerMessageEnable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerChkEnable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerChkIdleMode
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerialPortCloseEveryTime
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag01
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag02
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag03
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag04
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag05
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev0
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev1
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev2
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev3
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev4
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", PortCheckInterval
+
+
+[MfcRM.local.CopyFiles]
+BrBidiIf.dll
+BrmfBidi.dll
+BrmfLpt.dll
+BrmfRsmg.exe
+BrmfUSB.dll
+BrSerIf.dll
+BrEvIF.dll
+BrScnRsm.dll
+RSMGRSTR.dll
+
+[BrSerWdm.local.CopyFiles]
+BrSerWdm.sys
+
+;-----------------------------------------------------------------------
+; DestinationDirs
+;
+[DestinationDirs]
+BrSerWdm.local.CopyFiles = 10, system32\drivers
+DefaultDestDir=11
+
+[SourceDisksNames]
+1 = %BrDrvDisk1%
+
+[SourceDisksFiles]
+BrBidiIf.dll	= 1
+BrmfBidi.dll	= 1
+BrmfLpt.dll	= 1
+BrmfRsmg.exe	= 1
+BrmfUSB.dll	= 1
+BrSerIf.dll	= 1
+BrEvIF.dll	= 1
+BrSerWdm.sys    = 1
+BrScnRsm.dll    = 1
+RSMGRSTR.dll    = 1
+
+
+;-------------------------------------------------------------------------------
+; Localizable Strings
+;
+[Strings]
+Manufact="Imagistics"
+BrDrvDisk1="Imagistics MFC Driver Disk"
+

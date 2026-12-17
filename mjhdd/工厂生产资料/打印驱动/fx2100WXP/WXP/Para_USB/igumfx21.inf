@@ -1,0 +1,48 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igumfx21.inf
+;  Function   :   USB
+;  I/F        :   USB
+;  OS         ;   Windows XP
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+signature="$Windows NT$"
+Class=USB
+ClassGUID={36FC9E60-C465-11CF-8056-444553540000}
+Provider=%Manufact%
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile = igumfx21.cat
+
+[Manufacturer]
+%Manufact%=MFC_USB,NTx86.5.1,NTx86.5.2
+
+[MFC_USB]
+
+[MFC_USB.NTx86.5.1]
+"Imagistics fx2100 USB"	= BrUsbMdm, MF\Vid_04f9&Pid_017C&MI_02_USB
+
+[MFC_USB.NTx86.5.2]
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[BrUsbMdm.NT]
+Include=brmfcumd.inf
+AddReg=BrUsbMdm.AddReg
+CopyFiles=BrUsbMdm.CopyList
+
+[BrUsbMdm.NT.Services]
+Include=brmfcumd.inf
+
+[DestinationDirs]
+DefaultDestDir = 11
+
+[SourceDisksNames]
+
+[SourceDisksFiles]
+
+[Strings]
+Manufact="Imagistics"
+

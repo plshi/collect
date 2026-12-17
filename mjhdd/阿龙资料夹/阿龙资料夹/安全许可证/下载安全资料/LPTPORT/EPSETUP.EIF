@@ -1,0 +1,32 @@
+[disks]
+1=. ,"Windows 2000 用EPSON 打印机端口安装盘"
+
+[setup]
+caption="Windows 2000 EPSON 打印机端口安装"
+application=EPPUninstaller
+EPPUninstaller=,ever,0:system32
+copymode=2
+EIFVersion=5.40
+Options="/P'EPSON Printer Port' /NOCOPYGAUGE /NOPOPUP"
+
+[LicenseAgreement]
+""=LA
+
+[setupinfo.winnt50]
+"EPSON Printer Port"=,,,
+
+[EPPUninstaller.winnt50.DOSV]
+""=WIN2000,,1:EPLPUX02.EXE,1:EPLUUE02.DLL,1:EBPPORT.INF,1:EBPPORT.DAT
+
+[kickmodule.winnt50.DOSV]
+""=0,",1:WIN2000\EPLPIX02.EXE,/W32,请稍等..."
+
+[ignoresharedmodules.winnt50]
+""=EPLPDX02.SYS, EPLPMX02.DLL
+
+[message.winnt50]
+511="安装完成。"
+520="安装完成。","Windows 重新启动后 EPSON 打印机端口将有效。","","注意:","如果使用 EPSON 打印机端口时打印速度不能提高,","请看Readme文件确定BIOS和EPSON 打印机端口","设置正确。"
+
+[progman.winnt50.DOSV]
+""="EPSON Printers,0x17",EPSON.GRP,EPPUninstaller,EPLPUX02.EXE,"卸载 EPSON 打印机端口",,,,

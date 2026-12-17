@@ -1,0 +1,274 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igwifx21.inf
+;  Function   :   Image
+;  I/F        :   LPT / USB
+;  OS         ;   WindowsXP 
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+Signature="$Windows NT$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Provider%
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile = igwifx21.cat
+
+[Manufacturer]
+%Manufact%=MFC,NTx86.5.1,NTx86.5.2
+
+[MFC]
+
+[MFC.NTx86.5.1]
+"Imagistics fx2100"	= SX2100.LPT.SCN, MF\FX2100.LPT#2
+"Imagistics fx2100 USB"	= SX2100.USB.SCN, USB\VID_04F9&PID_017C&MI_01
+
+[MFC.NTx86.5.2]
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+;----------------------------------------
+; LPT
+;----------------------------------------
+[SX2100.LPT.SCN.NT]
+Include=brmfcwia.inf
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x39
+Events=BrZL2.Events
+DeviceData=SX2100.LPT.SCN.DeviceData
+ICMProfiles=brmsl07f.icm
+CopyFiles=BrWia1.CopyFiles,BrZL2FB.Color.CopyFiles,BrZL2FB.Gray.CopyFiles,BrWia1RSM.CopyFiles,BrParImg.CopyFiles
+DelFiles=BRTWAIN32DS.RemoveFiles ,BRTWAIN16DS.RemoveFiles, BRP20TWAIN16DS.RemoveFiles, BRP20TWAIN32DS.RemoveFiles, BRP25TWAIN32DS.RemoveFiles
+AddReg=BrWia1LPT.AddReg
+
+[SX2100.LPT.SCN.NT.Services]
+Include=brmfcwia.inf
+AddService = brparimg, 0x00000002, BrParImg.AddService
+
+;----------------------------------------
+; USB
+;----------------------------------------
+[SX2100.USB.SCN.NT]
+Include=brmfcwia.inf
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x1
+Capabilities=0x39
+Events=BrZL2.Events
+DeviceData=SX2100.USB.SCN.DeviceData
+ICMProfiles=brmsl07f.icm
+CopyFiles=BrWia1.CopyFiles,BrZL2FB.Color.CopyFiles,BrZL2FB.Gray.CopyFiles,BrWia1RSM.CopyFiles,BrUsbScn.CopyFiles,MfcRM.local.CopyFiles
+CopyINF = igmdfx21.inf, igprfx21.inf, igmffx21.inf, igpofx21.inf, igumfx21.inf
+DelFiles=BRTWAIN32DS.RemoveFiles ,BRTWAIN16DS.RemoveFiles, BRP20TWAIN16DS.RemoveFiles, BRP20TWAIN32DS.RemoveFiles, BRP25TWAIN32DS.RemoveFiles
+DelReg=BrRsmgReg.DelReg
+AddReg=BrWia1USB.AddReg
+
+[SX2100.USB.SCN.NT.Services]
+Include=brmfcwia.inf
+AddService = BrUsbScn, 0x00000002, BrUsbScn.AddService
+
+;----------------------------------------
+; Events
+;
+[BrZL2.Events]
+ScanToOcr="%ScanToOcr%",    {9d095b89-37d6-4877-afed-62a297dc6dbe},*
+ScanToSpApp="%ScanToSpApp%",{a6c5a715-8c6e-11d2-977a-0000f87a926f},*
+ScanToEmail="%ScanToEmail%",{c686dcee-54f2-419e-9a27-2fc7f2e98f9e},*
+ScanToFile="%ScanToFile%",  {fc4767c1-c8b3-48a2-9cfa-2e90cb3d3590},*
+
+
+;----------------------------------------
+; Device Data
+;
+[SX2100.LPT.SCN.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+TwainDS=%TWAINDS.Prefix%%SX2100.LPT.SCN%
+
+Model=0-GENERAL			
+STIFILE=BrRsmSti.dll		
+GrayCorrect=brmsl07f.bin	
+ScannerType=2			
+DocHandling=3			
+MaxResoNo=8			
+MaxResoCatalog=11		
+OpticalResoX=600		
+OpticalResoY=2400		
+BedDocHeight=13685		
+BedDocWidth=8346		
+FeederDocWidth=8346		
+BedScnSpecHeight=14000		
+EventImage=1			
+EventOcr=1			
+EventEmail=1			
+EventFile2=1			
+SetupInit=1			
+
+
+[SX2100.USB.SCN.DeviceData]
+Server=local
+UI DLL=sti.dll
+UI Class ID={4DB1AD10-3391-11D2-9A33-00C04FA36145}
+TwainDS=%TWAINDS.Prefix%%SX2100.USB.SCN%
+
+Model=0-GENERAL			
+STIFILE=BrRsmSti.dll		
+GrayCorrect=brmsl07f.bin	
+ScannerType=2			
+DocHandling=3			
+MaxResoNo=8			
+MaxResoCatalog=11		
+OpticalResoX=600		
+OpticalResoY=2400		
+BedDocHeight=13685		
+BedDocWidth=8346		
+FeederDocWidth=8346		
+BedScnSpecHeight=14000		
+EventImage=1			
+EventOcr=1			
+EventEmail=1			
+EventFile2=1			
+SetupInit=1			
+
+;----------------------------------------
+; Del reg
+;
+[BrRsmgReg.DelReg]
+HKLM,"SOFTWARE\Brother\BrMfBidi", ExcName
+HKLM,"SOFTWARE\Brother\BrMfBidi", ExcLevel
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\LogParam", RmLogDirectory
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev0
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev1
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev2
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev3
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", SendLimitLogDev4
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", NotifyPacketModeIn
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", NotifyPacketModeOut
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", BrParPortCloseDataFew
+HKLM,"SOFTWARE\Brother\BrMfBidi\Lptparam", BrParPortCloseNoClient
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", TrayIconDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ErrDialogDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", SmartUiSupport
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ComDeviceXChDataSettingForget
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerial
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OverMainDisable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OverMainDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", OrgMainDisp
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", SuspendAutoClose
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", ResumeSuspendAutoOpen
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", CoInstallerMessageEnable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerChkEnable
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerChkIdleMode
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", BrSerialPortCloseEveryTime
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag01
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag02
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag03
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag04
+HKLM,"SOFTWARE\Brother\BrMfBidi\Rsmparam", NT4Flag05
+
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev0
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev1
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev2
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev3
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", SendLimitLogDev4
+HKLM,"SOFTWARE\Brother\BrMfBidi\UsbParam", PortCheckInterval
+
+;----------------------------------------
+; Add reg
+;
+[BrWia1LPT.AddReg]
+HKR,,HardwareConfig,1,0x10
+HKR,,USDClass,,"{732F150C-7948-4558-B904-99DDCCE6C2B8}"
+HKR,,CreateFileName,,BRMFC
+HKR,DeviceData,OpenTimeout,0x10001,360000
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8},,,%BrWia1Usd%
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8}\InProcServer32,,,%11%\BrMfWia1.dll
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8}\InProcServer32,ThreadingModel,,"Both"
+
+[BrWia1USB.AddReg]
+HKR,,HardwareConfig,1,0x10
+HKR,,USDClass,,"{732F150C-7948-4558-B904-99DDCCE6C2B8}"
+HKR,,CreateFileName,,BRUSB
+HKR,DeviceData,OpenTimeout,0x10001,360000
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8},,,%BrWia1Usd%
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8}\InProcServer32,,,%11%\BrMfWia1.dll
+HKCR,CLSID\{732F150C-7948-4558-B904-99DDCCE6C2B8}\InProcServer32,ThreadingModel,,"Both"
+
+
+;----------------------------------------
+; Copy Files
+;
+[SourceDisksNames.x86]
+1 = %BrDrvDisk1%
+
+[BrWia1.CopyFiles]
+BrMfWia1.dll
+
+[BrZL2FB.Color.CopyFiles]
+brmsl07f.icm
+
+[BrZL2FB.Gray.CopyFiles]
+BRMSL07F.BIN
+
+[BrWia1RSM.CopyFiles]
+BrRsmSti.dll
+
+[MfcRM.local.CopyFiles]
+BrBidiIf.dll
+BrmfBidi.dll
+BrmfLpt.dll
+BrmfRsmg.exe
+BrmfUSB.dll
+BrSerIf.dll
+BrEvIF.dll
+BrScnRsm.dll
+RSMGRSTR.dll
+
+
+[DestinationDirs]
+DefaultDestDir=11
+BrZL2FB.Color.CopyFiles=23
+
+[SourceDisksFiles]
+BrMfWia1.dll	= 1
+BrRsmSti.dll	= 1
+BRMSL07F.BIN	= 1
+brmsl07f.icm	= 1
+BrBidiIf.dll	= 1
+BrmfBidi.dll	= 1
+BrmfLpt.dll	= 1
+BrmfRsmg.exe	= 1
+BrmfUSB.dll	= 1
+BrSerIf.dll	= 1
+BrEvIF.dll	= 1
+BrScnRsm.dll    = 1
+RSMGRSTR.dll    = 1
+
+
+[Strings]
+Manufact="Brother"
+Provider="Imagistics"
+BrWia1Usd="Imagistics Wia Scanner minidriver"
+BrDrvDisk1="Imagistics MFC Driver Disk"
+
+;; Events
+ScanToOcr="Scan To OCR - Button Press"
+ScanToSpApp="Scan To Image - Button Press"
+ScanToEmail="Scan To E-mail - Button Press"
+ScanToFile="Scan To File - Button Press"
+
+;; Model Name
+SX2100.LPT.SCN="Imagistics fx2100"
+SX2100.USB.SCN="Imagistics fx2100 USB"
+
+;; TwainDS Name
+TWAINDS.Prefix = "WIA-"
+

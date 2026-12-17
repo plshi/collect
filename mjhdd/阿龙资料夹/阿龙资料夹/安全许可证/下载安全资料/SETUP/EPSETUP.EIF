@@ -1,0 +1,124 @@
+[disks]
+1=. ,"EPSON Stylus C41 Series"
+
+[setup]
+application=PIS_SC41
+caption="安装 EPSON 打印机工具"
+uninstall="EPSON Printer and Utilities","EPSON 打印机软件","EPUPDATE.EXE /R","卸载 EPSON 打印机工具"
+PIS_SC41="EPSON Stylus C41 Series 临时文件",invisible,"@@0x26\EPSON\PrinterDriverTemp\SC41",PIS_SC41,"EPSON Stylus C41 Series 临时文件","E_DF13WE.INF"
+copymode=2
+nt5printer.inf=..\,..\
+nt51printer.inf=..\,..\
+EIFVersion=5.50
+CreateSubkey="0x80000002,SOFTWARE\EPSON"
+options=/NOPOPUP
+
+[express]
+
+[preuninstall.winnt51]
+"EPSON Stylus C41 Series"="EPSON Stylus C41 Series"
+
+
+[LicenseAgreement]
+"EPSON Stylus C41 Series"=LA
+
+
+[setupinfo.winnt50]
+"EPSON Stylus C41 Series"=E_DMAI14.DLL,C41-di.winnt50,C41-pi.winnt50,C41-dei.winnt50
+
+
+[driverinfo]
+C41-di.winnt50=,"",,,E_DM13WE.VIF,E_DU14VE.DLL,EPIUIE6V.HLP,,"EPSON V5 2KMonitor,EBPMON2.DLL",RAW,"NO"
+
+
+[printerinfo]
+C41-pi.winnt50=,"",,LPT1:,,,,,,"WinPrint",RAW,,,0x244
+
+[dependentinfo]
+C41-dei.winnt50=..\,,1:EPUPDATE.EXE,1:SETUP32.DLL
+C41-dei.winnt50=..\,,1:E_DMAI14.DLL,1:E_DDSP13.DLL,1:E_DJB303.DLL
+C41-dei.winnt50=..\,,1:E_DCON02.DLL,1:E_DMSG00.EXE,1:E_DM13WE.VIF,1:E_DU14VE.DLL
+C41-dei.winnt50=..\,,1:EPIBSR30.EXE,1:E_DI03VE.DLL,1:E_DD14VE.CFG
+C41-dei.winnt50=..\,,1:EPIPGI10.DLL,1:E_DPUI03.DLL
+C41-dei.winnt50=..\,,1:E_DPPE03.EXE,1:EPIUIE6V.HLP,1:EPIUIE6V.CNT
+C41-dei.winnt50=..\,,1:E_DI13AE.DOC,1:EPSET32.DLL
+C41-dei.winnt50=..\,,1:E_DHMM11.DLL,1:E_DUMWR2.DLL,1:E_DHT3R0.DLL,1:E_DSU0AE.DLL
+C41-dei.winnt50=..\,@23,1:EE193__1.ICM
+C41-dei.winnt50=..\,,1:E_HUTX41.DXT,1:E_H190V2.DLL,1:EPUTIX24.DLL,1:E_H1E0W2.DLL
+C41-dei.winnt50=..\,,1:E_S00RP2.EXE
+C41-dei.winnt50=..\,,1:EPUTIX24.EXE
+C41-dei.winnt50=..\,0:system32,1:EBPMON2.DLL,1:EBPPORT.DAT,1:ECBTEG.DLL,1:EBPCHP.DLL
+
+[PIS_SC41.winnt51]
+"EPSON Stylus C41 Series"=..\,,*.*
+"EPSON Stylus C41 Series"=..\,\@0xBFFF,1:EPUPDATE.EXE,1:SETUP32.DLL
+
+
+[connectableports.winnt50]
+"EPSON Stylus C41 Series"="LPT1,","LPT2,","LPT3,","LPT,","FILE,"
+
+
+[kickmodule.winnt50]
+"EPSON Stylus C41 Series"=0,",1:E_SCHK02.EXE,/W32,请稍等..."
+"EPSON Stylus C41 Series"=0,",1:DEVICEOP.EXE,/W32 /MSG:2000 /MFG:'EPSON' /DES:'EPSON Stylus C41' /MDL:'Stylus C41' /DRV /DEV /P:'USB' /P:'LPT' /LT:0,"
+
+
+
+[kickmodule.winnt51]
+"EPSON Stylus C41 Series"=0,",OEMINF.EXE,/INF:'%ProgramFiles%\EPSON\PrinterDriverTemp\SC41\E_DF13WE.INF'"
+"EPSON Stylus C41 Series"=0,",DEVICEOP.EXE,/W32 /MSG:2000 /MFG:'EPSON' /DES:'EPSON Stylus C41' /MDL:'Stylus C41' /DRV /PNP /INF:'%ProgramFiles%\EPSON\PrinterDriverTemp\SC41\E_DF13WE.INF' /SDP /P:'USB' /P:'LPT' /LT:0,"
+"EPSON Stylus C41 Series"=0,",OEMINF.EXE,/INF:'%ProgramFiles%\EPSON\PrinterDriverTemp\SC41\E_DF13WE.INF'"
+"EPSON Stylus C41 Series"=0,",E_SCHK02.EXE,/W32,请稍等..."
+
+
+
+[ignoresharedmodules.winnt50]
+"EPSON Stylus C41 Series"=ECBTEG.DLL,EBPCHP.DLL,E_S00RP2.EXE
+
+[message.winnt]
+520="安装完成,请重新启动系统。"
+511="安装完成。"
+2000="打印机驱动程序安装和端口设置成功。"
+2001="打印端口设置为 %PORT%。","","要在网络上使用打印机,根据需要改变打印机端口。"
+2002="打印端口设置为 %PORT%。","","要在网络上使用打印机, 根据需要改变打印机端口。"
+2010="打印机驱动程序安装和端口设置成功。","","重新启动计算机。"
+2011="打印端口设置为 %PORT%。","","要在网络上使用打印机,请重新启动计算机，然后根据需要改变打印机端口。"
+2012="打印端口设置为 %PORT%。","","要在网络上使用打印机,请重新启动计算机，然后根据需要改变打印机端口。"
+
+[progman.winnt50]
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",EPSON.GRP,,EPIUIE6V.HLP,"EPSON Stylus C41 Series Help",,,,,E_DI13AE.DOC,"EPSON Stylus C41 Series Readme",,,,
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",EPSON.GRP,,"EPUPDATE.EXE /R","卸载 EPSON 打印机软件",,,,
+
+[progman.final.winnt51]
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",EPSON.GRP,,EPIUIE6V.HLP,"EPSON Stylus C41 Series Help",,,,,E_DI13AE.DOC,"EPSON Stylus C41 Series Readme",,,,
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",EPSON.GRP,,"EPUPDATE.EXE /R","卸载 EPSON 打印机软件",,,,
+
+[progman.url.winnt50]
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",,,"http://www.epson.com.cn/e_support/","EPSON Stylus C41 Series 技术支持",,,,
+
+
+[progman.url.winnt51]
+"EPSON Stylus C41 Series"="EPSON 打印机,0x17",,PIS_SC41,"http://www.epson.com.cn/e_support/","EPSON Stylus C41 Series 技术支持",,,,
+
+
+[addregistry.winnt50]
+"EPSON Stylus C41 Series"="0x80000002",1,"SOFTWARE\EPSON\EPSON Stylus C41 Series TS_URL\E","TSupportURL","http://www.epson.com.cn/e_support/"
+"EPSON Stylus C41 Series"="0x80000002",4,"Software\Microsoft\Windows\CurrentVersion\Uninstall\EPSON Printer and Utilities\PrinterDrivers\EPSON Stylus C41 Series","Leave OEM INF",0x00000001
+
+[addregistry.winnt51]
+PIS_SC41="0x80000002",1,"SOFTWARE\EPSON\EPSON Stylus C41 Series TS_URL\E","TSupportURL","http://www.epson.com.cn/e_support/"
+PIS_SC41="0x80000002",4,"Software\Microsoft\Windows\CurrentVersion\Uninstall\EPSON Printer and Utilities\PrinterDrivers\EPSON Stylus C41 Series","Leave OEM INF",0x00000001
+PIS_SC41="0x80000002",1,"Software\Microsoft\Windows\CurrentVersion\Uninstall\EPSON Printer and Utilities\PrinterDrivers\EPSON Stylus C41 Series","LinkedAppName","EPSON Stylus C41 Series 临时文件"
+
+[uninstall.files.ex.winnt]
+"EPSON Stylus C41 Series"=0:,EPSTPLOG.*
+"EPSON Stylus C41 Series"="@@0x26\EPSON\EPSON Stylus C41 Series","*.WAT,*.UCF,*.SWB,*.WBF",no,keep,"您真的想删除EPSON Stylus C41 Series 的设置信息吗?"
+"EPSON Stylus C41 Series"="@@0x26\EPSON\PrinterDriverTemp",DUMMY.FN
+"EPSON Stylus C41 Series"="@@0x26\EPSON",DUMMY.FN
+"EPSON Stylus C41 Series"="@@0x17\EPSON 打印机","EPSON Stylus C41 Series 技术支持.URL"
+"EPSON Stylus C41 Series"="@@0x17\EPSON 打印机","EPSON Stylus C41 Series Help.LNK"
+"EPSON Stylus C41 Series"="@@0x17\EPSON 打印机","EPSON Stylus C41 Series Readme.LNK"
+
+[uninstall.settings.winnt]
+"EPSON Stylus C41 Series"="HKEY_LOCAL_MACHINE,0x80000002","SOFTWARE\EPSON\EPSON Stylus C41 Series TS_URL",,,0
+"EPSON Stylus C41 Series"="HKEY_LOCAL_MACHINE,0x80000002","SOFTWARE\EPSON",,,1

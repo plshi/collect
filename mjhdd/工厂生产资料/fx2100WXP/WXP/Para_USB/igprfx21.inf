@@ -1,0 +1,112 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igprfx21.inf
+;  Function   :   Printer
+;  I/F        :   LPT, USB
+;  OS         ;   Windows XP
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+Signature="$Windows NT$"
+Provider=%Manufact%
+Class=Printer
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Layoutfile = layout.inf
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile = igprfx21.cat
+
+[Manufacturer]
+%Manufact%=MFC_PRN,NTx86.5.1,NTx86.5.2
+
+[MFC_PRN]
+
+[MFC_PRN.NTx86.5.1]
+"Imagistics fx2100"	= SX2100.LPT.PRT, MF\FX2100.LPT#3
+"Imagistics fx2100 USB"	= SX2100.USB.PRT, USBPRINT\Imagisticsfx2100ED97
+
+[MFC_PRN.NTx86.5.2]
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+;----------------------------------------
+; LPT
+;----------------------------------------
+[SX2100.LPT.PRT.NT]
+CopyFiles=@GEMZRD03.DLL,@GEMZUI03.DLL,@IGIX2702.GPD,@GEHBP04.GPD,@GEMZ03.INI,@GEMFCRES.DLL,@GEMZ03.HLP,ZL2PortMonitor.CopyFiles
+DataSection=UNIDRV_DATA
+DataFile=IGIX2702.GPD
+Include=NTPRINT.INF
+Needs=UNIDRV.OEM
+AddReg=BrLPTPRT_ADDREG
+
+[SX2100.LPT.PRT.NT.ProcessPerPnpInstance]
+Include=NTPRINT.INF
+AddReg=BrLPTPRT_ADDREG
+
+[SX2100.LPT.PRT.NT.Services]
+Include=NTPRINT.INF
+Addservice = BrParWdm, 0x00000002, BrParWdm.AddService
+
+[SX2100.LPT.PRT.NT.CoInstallers]
+Include=NTPRINT.INF
+AddReg=BrCoInstaller_AddReg
+CopyFiles=BrCoInstaller.CopyFiles
+
+;----------------------------------------
+; USB
+;----------------------------------------
+[SX2100.USB.PRT.NT]
+CopyINF = igmdfx21.inf, igmffx21.inf, igpofx21.inf, igumfx21.inf, igwifx21.inf
+CopyFiles=@GEMZRD03.DLL,@GEMZUI03.DLL,@IGIU2702.GPD,@GEHBP04.GPD,@GEMZ03.INI,@GEMFCRES.DLL,@GEMZ03.HLP
+DataSection=UNIDRV_DATA
+DataFile=IGIU2702.GPD
+Include=NTPRINT.INF
+Needs=UNIDRV.OEM
+
+;----------------------------------------
+; Add Reg
+;
+[BrLPTPRT_ADDREG]
+HKR,,PortName,,"BMFC:"
+
+;----------------------------------------
+; Copy files
+;
+
+[ZL2PortMonitor.CopyFiles]
+brmfpmon.dll
+
+
+[DestinationDirs]
+DefaultDestDir=66000
+ZL2PortMonitor.CopyFiles=66002
+
+[SourceDisksNames]
+1 = %BrDrvDisk1%
+
+[SourceDisksNames.x86]
+1 = %BrDrvDisk1%
+
+[SourceDisksNames.ia64]
+1 = %BrDrvDisk1%
+
+[SourceDisksFiles]
+GEMZRD03.DLL=1
+GEMZUI03.DLL=1
+;IGIX2501.GPD=1
+;IGIU2501.GPD=1
+IGIX2702.GPD=1
+IGIU2702.GPD=1
+;IGIX2703.GPD=1
+;IGIU2703.GPD=1
+GEHBP04.GPD=1
+GEMFCRES.DLL=1
+GEMZ03.INI=1
+GEMZ03.HLP=1
+
+[Strings]
+Manufact="Imagistics"
+BrDrvDisk1="Imagistics Laser Printer Driver Disk"
+

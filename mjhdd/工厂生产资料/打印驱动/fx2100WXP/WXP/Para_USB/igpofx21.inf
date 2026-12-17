@@ -1,0 +1,67 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igpofx21.inf
+;  Function   :   Ports
+;  I/F        :   LPT / USB
+;  OS         ;   Windows XP
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+Signature="$Windows NT$"
+Class=Ports
+ClassGUID={4d36e978-e325-11ce-bfc1-08002be10318}
+Provider=%Manufact%
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile = igpofx21.cat
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[Manufacturer]
+%Manufact%=MFC_COM,NTx86.5.1,NTx86.5.2
+
+[MFC_COM]
+
+[MFC_COM.NTx86.5.1]
+"Imagistics fx2100"	= BRCOM, MF\FX2100.LPT#1
+"Imagistics fx2100 USB"	= BRCOM, MF\Vid_04f9&Pid_017C&MI_02#1
+
+[MFC_COM.NTx86.5.2]
+
+[BRCOM]
+Include=brmfport.inf
+AddReg=BRCOM_Reg
+CopyFiles=BrSerWdm.local.CopyFiles
+
+[BRCOM_Reg]
+HKR,,PortSubClassOther,1,01
+
+[BRCOM.CoInstallers]
+Include=brmfport.inf
+CopyFiles=BrCoInstaller.CopyFiles
+AddReg=BrCoInstaller_AddReg
+
+
+[BRCOM.Services]
+Include=brmfport.inf
+
+[BrSerWdm.local.CopyFiles]
+BrSerWdm.sys
+
+
+[DestinationDirs]
+BrSerWdm.local.CopyFiles = 10, system32\drivers
+DefaultDestDir = 11
+
+
+[SourceDisksNames]
+1 = %BrDrvDisk1%
+
+[SourceDisksFiles]
+BrSerWdm.sys    = 1
+
+[Strings]
+Manufact="Imagistics"
+BrDrvDisk1="Imagistics MFC Driver Disk"
+

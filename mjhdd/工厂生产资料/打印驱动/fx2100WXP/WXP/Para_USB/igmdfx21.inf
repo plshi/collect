@@ -1,0 +1,77 @@
+;=======================================================================
+;  Imagistics MFC Setup File
+;  Copyright (c)  2004 Brother Industries,LTD.
+;  FileName   :   igmdfx21.inf
+;  Function   :   Modem
+;  I/F        :   LPT / USB
+;  OS         ;   Windows XP
+;  Model      :   fx2100
+;=======================================================================
+[Version]
+Signature="$Windows NT$"
+Class=Modem
+ClassGUID={4D36E96D-E325-11CE-BFC1-08002BE10318}
+Provider=%Manufact%
+DriverVer=06/01/2004,01.00.00.00
+CatalogFile= igmdfx21.cat
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[Manufacturer]
+%Manufact%=MFC_MDM,NTx86.5.1,NTx86.5.2
+
+[MFC_MDM]
+
+[MFC_MDM.NTx86.5.1]
+"Imagistics fx2100"	= MDMBIL144CL2, MF\FX2100.LPT#0
+"Imagistics fx2100 USB"	= MDMBIL144CL2, MF\Vid_04f9&Pid_017C&MI_02#0
+
+[MFC_MDM.NTx86.5.2]
+
+;
+[MDMBIL144]
+Include=brmfcmdm.inf
+AddReg=All, BrotherAddReg, MDMBIL144Reg, EXTERNAL
+
+[MDMBIL144.HW]
+Include=brmfcmdm.inf
+AddReg=LowerFilterAddReg.HW
+
+[MDMBIL144.Services]
+Include=brmfcmdm.inf
+
+[MDMBIL144.CoInstallers]
+Include=brmfcmdm.inf
+AddReg=BrCoInstaller_AddReg
+Needs=BrCoInstaller.CopyFiles
+
+;
+; For Class 2 Only Model
+;
+[MDMBIL144CL2]
+Include=brmfcmdm.inf
+AddReg=All, BrotherAddReg, MDMBIL144CL2Reg, EXTERNAL, Class2Only_AddReg
+
+[MDMBIL144CL2.HW]
+Include=brmfcmdm.inf
+AddReg=LowerFilterAddReg.HW
+
+[MDMBIL144CL2.Services]
+Include=brmfcmdm.inf
+
+[MDMBIL144CL2.CoInstallers]
+Include=brmfcmdm.inf
+Needs=BrCoInstaller.CopyFiles
+AddReg=BrCoInstaller_AddReg
+
+[DestinationDirs]
+DefaultDestDir = 11
+
+[SourceDisksNames]
+
+[SourceDisksFiles]
+
+[Strings]
+Manufact="Imagistics"
+

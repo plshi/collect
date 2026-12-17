@@ -1,0 +1,7 @@
+InfoPage="Motherboard;CPU"
+InfoPage="Motherboard;Chipset"
+InfoPage="Display;PCI / AGP Video"
+InfoPage="Storage;Physical Drives"
+InfoPage="Multimedia;PCI / PnP Audio"
+InfoPage="Network;PCI / PnP Network"
+InfoPage="Operating System;Operating System"
